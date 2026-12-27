@@ -31,8 +31,7 @@ export class CheckoutPage{
         const price = parseFloat((await this.itemPrice.innerText()).replace(/[^0-9.-]/g,''));
         const tax = parseFloat((await this.taxamt.innerText()).replace(/[^0-9.-]/g,''));
         const total = parseFloat((await this.totalamt.innerText()).replace(/[^0-9.-]/g,''));
-        const finalprice = price + tax;
-        return {price, tax, total, finalprice} ;
+        return {price, tax, total} ;
     }
 
 

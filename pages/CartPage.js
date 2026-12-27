@@ -8,7 +8,7 @@ export class CartPage{
   }
 
   async goto(){
-    await this.page.goto("cart.html");
+    await this.page.goto("/cart.html");
   }
 
  async checkout(){

@@ -12,10 +12,10 @@ test('valid login', async ({page, loginPage})=>{
 
 });
 
-test('locked out user', async ({page, loginPage})=>{
+test('locked out user', async ({loginPage})=>{
 
     await loginPage.goto();
-    await loginPage.login("locked_out_user","secret_sauce");
-    await expect(page.getByTestId("error")).toContainText("locked out");
+    await loginPage.login("locked_out_user",process.env.SAUCE_PASSWORD);
+    await expect(loginPage.error).toContainText("locked out");
 
 });

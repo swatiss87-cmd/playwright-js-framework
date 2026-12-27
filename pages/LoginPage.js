@@ -7,7 +7,7 @@ export class LoginPage{
         this.username=page.getByPlaceholder('Username');
         this.password=page.getByPlaceholder('Password');
         this.loginbtn=page.getByTestId("login-button");
-        this.error=page.getByTestId('error-button');
+        this.error=page.getByTestId('error');
     }
     
     async goto(){
