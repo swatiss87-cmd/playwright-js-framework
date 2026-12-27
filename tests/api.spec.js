@@ -60,13 +60,13 @@ test.describe('Booking API', {tag:'@api'},()=>{
       
         const response = await request.delete(API+'/booking/'+id , { headers : {cookie : "token="+ token}});
         expect(response.status()).toBe(201);
-        const removed = await request.get(API + '/booking'+ id);
+        const removed = await request.get(API + '/booking/'+ id);
         expect(removed.status()).toBe(404);
     });
     
     test('negative test- id doesnot exist', async({request})=>{
         const wrongId='99999999'
-         const response = await request.get(API + '/booking'+ wrongId);
+         const response = await request.get(API + '/booking/'+ wrongId);
          expect(response.status()).toBe(404);
     });
 
