@@ -1,7 +1,6 @@
 
 import {test, expect} from '../fixtures/pages.js';
-import { CartPage } from '../pages/CartPage.js';
-//import { loginPage } from '../pages/LoginPage.js';
+test.use({storageState : {cookies : [], origins : []}});
 
 test('valid login', async ({page, loginPage})=>{
     
