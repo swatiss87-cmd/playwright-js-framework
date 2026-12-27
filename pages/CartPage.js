@@ -2,8 +2,8 @@ export class CartPage{
   /**@param {import('@playwright/test').Page} page */
   constructor(page){
       this.page=page;
-      this.item=page.getByTestId("inventory-item-name");
-      this.checkoutbtn = page.getByRole("button",{name : "Checkout"});
+      this.items=page.getByTestId("inventory-item-name");
+      this.checkoutButton = page.getByRole("button",{name : "Checkout"});
 
   }
 
@@ -12,6 +12,6 @@ export class CartPage{
   }
 
  async checkout(){
-    await this.checkoutbtn.click();
+    await this.checkoutButton.click();
  }
 }

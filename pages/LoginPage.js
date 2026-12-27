@@ -6,7 +6,7 @@ export class LoginPage{
         this.page = page;  
         this.username=page.getByPlaceholder('Username');
         this.password=page.getByPlaceholder('Password');
-        this.loginbtn=page.getByTestId("login-button");
+        this.loginButton=page.getByTestId("login-button");
         this.error=page.getByTestId('error');
     }
     
@@ -18,7 +18,7 @@ export class LoginPage{
     async login(user,pwd){
         await this.username.fill(user);
         await this.password.fill(pwd);
-        await this.loginbtn.click();
+        await this.loginButton.click();
     }
 
 

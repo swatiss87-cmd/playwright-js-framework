@@ -16,7 +16,7 @@ export class InventoryPage{
         await this.page.goto("/inventory.html");
         }
 
-    async sortinventory(option){
+    async sortBy(option){
         await this.sortinv.selectOption(option);
     }    
 

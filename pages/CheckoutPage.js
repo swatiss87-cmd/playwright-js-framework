@@ -17,7 +17,7 @@ export class CheckoutPage{
 
     }
 
-    async enterdetails(first, last, postcode){
+    async enterDetails(first, last, postcode){
         await this.firstName.fill(first);
         await this.lastName.fill(last);
         await this.postcode.fill(postcode);
@@ -26,6 +26,10 @@ export class CheckoutPage{
     async clickContinue(){
         await this.continueBtn.click();
     }
+
+    async finish() {
+  await this.finishBtn.click();
+}
 
     async getAmt(){
         const price = parseFloat((await this.itemPrice.innerText()).replace(/[^0-9.-]/g,''));
