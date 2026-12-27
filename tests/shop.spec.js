@@ -1,7 +1,7 @@
 import {test, expect} from '../fixtures/pages.js';
 
 
-test('add to cart', async ({inventoryPage})=>
+test('add to cart', {tag :'@smoke'} ,async ({inventoryPage})=>
 {
   await inventoryPage.goto();
   await inventoryPage.addToCart("Sauce Labs Bike Light");
@@ -19,7 +19,7 @@ test('sort low to high', async ({inventoryPage})=>{
  
 });
 
-test('checkout', async({page, inventoryPage, cartPage, checkoutPage}) =>{
+test('checkout', {tag :'@smoke'} , async({page, inventoryPage, cartPage, checkoutPage}) =>{
      
      await inventoryPage.goto();
      await inventoryPage.addToCart("Sauce Labs Bike Light");

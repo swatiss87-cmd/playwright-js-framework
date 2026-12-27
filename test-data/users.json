@@ -1,0 +1,8 @@
+{
+  "invalidLogins": [
+    { "name": "locked out user", "username": "locked_out_user", "password": "secret_sauce", "message": "locked out" },
+    { "name": "wrong password",  "username": "standard_user",   "password": "wrong123",     "message": "do not match" },
+    { "name": "empty username",  "username": "",                "password": "secret_sauce", "message": "Username is required" },
+    { "name": "empty password",  "username": "standard_user",   "password": "",             "message": "Password is required" }
+  ]
+}
