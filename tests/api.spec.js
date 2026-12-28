@@ -1,4 +1,4 @@
-import {test, expect, request} from '@playwright/test';
+import {test, expect} from '@playwright/test';
 import {API, createBooking, getToken} from '../utils/apiHelpers.js';
 
 test.use({extraHTTPHeaders : { Accept : 'application/json'},
@@ -42,7 +42,7 @@ test.describe('Booking API', {tag:'@api'},()=>{
     });
 
     test('update with token', async({request})=>{
-   //  const token = await test.step('get token',()=> getToken(request));
+  
      const id =await test.step('get booking id', ()=> createBooking(request, mybooking));
  
      const response = await request.put(API +'/booking/'+ id,
@@ -55,7 +55,7 @@ test.describe('Booking API', {tag:'@api'},()=>{
     });
 
     test('delete', async({request})=>{
-   //     const token = await test.step('get token',()=> getToken(request));
+ 
         const id = await test.step('create booking',()=>createBooking(request, mybooking));
       
         const response = await request.delete(API+'/booking/'+id , { headers : {cookie : "token="+ token}});
@@ -71,10 +71,10 @@ test.describe('Booking API', {tag:'@api'},()=>{
     });
 
     test('negative test - PUT without token', async({request})=>{
-     //   const token =await test.step('get token', ()=> getToken(request));
+   
         const id = await test.step('create booking',()=>createBooking(request, mybooking));
         const response = await request.put(API + '/booking/' + id, { data : {...mybooking,depositpaid : false}});
-        expect(response.status()).toBe(403);    
+        expect(response.status()).toBe(403);  // Standard says 401 Unauthorized; this API returns 403. Logged as defect.  
     });
 
     test('negative test : wrong password', async({request})=>{
@@ -83,7 +83,8 @@ test.describe('Booking API', {tag:'@api'},()=>{
         expect(response.status()).toBe(200);
         const responseBody =await  response.json();
         expect(responseBody).not.toHaveProperty('token');
-
+        expect(responseBody.reason).toBe('Bad credentials'); // Standard says 401 for bad credentials; this API returns 200 with
+            // { reason: 'Bad credentials' } and no token. Logged as defect.
     });
 
 });
