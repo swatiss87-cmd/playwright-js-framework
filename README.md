@@ -10,7 +10,7 @@ Playwright Test, JavaScript, dotenv, GitHub Actions
 pages/        → page objects (one class per page)
 fixtures/     → pages.js: custom fixtures that create the page objects and
                 give them to tests, so tests don't need "new LoginPage(page)".
-tests/        → auth.setup.js for storing broswer session by loging in once, login.spec.js for checking login UI scenarios shop.spec.js for UI workflow tests, smoke.spec.js to test initial run and tags, api.spec.js contains api tests shop.           
+tests/        → all UI and API spec files (teammate edit)      
 utils/        → contais the apiHelpers for token and booking id generation
 test-data/    → data for negative login tests
 .github/workflows/ → added triggers and reporters 
