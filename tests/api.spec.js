@@ -64,7 +64,7 @@ test.describe('Booking API', {tag:'@api'},()=>{
         expect(removed.status()).toBe(404);
     });
     
-    test('negative test- id doesnot exist', async({request})=>{
+    test('negative test- id does not exist', async({request})=>{
         const wrongId='99999999'
          const response = await request.get(API + '/booking/'+ wrongId);
          expect(response.status()).toBe(404);

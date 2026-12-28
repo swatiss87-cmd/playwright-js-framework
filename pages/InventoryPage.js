@@ -9,7 +9,7 @@ export class InventoryPage{
         this.itemprice = page.getByTestId("inventory-item-price");
         this.cartBadge = page.getByTestId("shopping-cart-badge");
         this.cartLink = page.getByTestId("shopping-cart-link");
-
+       
     }
 
     async goto(){
@@ -34,4 +34,6 @@ export class InventoryPage{
     async openCart(){
         await this.cartLink.click();
     }
+
+    
 }
