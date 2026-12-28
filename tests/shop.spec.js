@@ -37,12 +37,12 @@ test('checkout', {tag :'@smoke'} , async({page, inventoryPage, cartPage, checkou
      await expect(checkoutPage.completeHeader).toHaveText("Thank you for your order!");
 });
 
-test('remove item from cart', async({page, inventoryPage, cartPage})=>{
+test('remove item from cart', {tag:'@regression'}, async({inventoryPage, cartPage})=>{
       await inventoryPage.goto();
       await inventoryPage.addToCart("Sauce Labs Backpack");
-      expect(inventoryPage.cartBadge).toHaveText("1");
+      await expect(inventoryPage.cartBadge).toHaveText("1");
       await inventoryPage.openCart();
       await cartPage.removeItem();
       await expect(cartPage.items).not.toHaveText(["Sauce Labs Backpack"]);
-      await (expect(page.getByTestId("shopping-cart-badge"))).toBeHidden();
-})
+      await (expect(inventoryPage.cartBadge)).toBeHidden();
+});
