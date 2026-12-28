@@ -4,7 +4,7 @@ export class CartPage{
       this.page=page;
       this.items=page.getByTestId("inventory-item-name");
       this.checkoutButton = page.getByRole("button",{name : "Checkout"});
-
+      this.remove= page.getByRole("button", {name: "Remove"});
   }
 
   async goto(){
@@ -14,4 +14,8 @@ export class CartPage{
  async checkout(){
     await this.checkoutButton.click();
  }
+
+ async removeItem(){
+       await this.remove.click();
+    }
 }

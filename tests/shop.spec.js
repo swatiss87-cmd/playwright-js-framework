@@ -35,6 +35,14 @@ test('checkout', {tag :'@smoke'} , async({page, inventoryPage, cartPage, checkou
      expect(total).toBeCloseTo(price+tax,2);
      await checkoutPage.finish();
      await expect(checkoutPage.completeHeader).toHaveText("Thank you for your order!");
+});
 
-
+test('remove item from cart', {tag:'@regression'}, async({inventoryPage, cartPage})=>{
+      await inventoryPage.goto();
+      await inventoryPage.addToCart("Sauce Labs Backpack");
+      await expect(inventoryPage.cartBadge).toHaveText("1");
+      await inventoryPage.openCart();
+      await cartPage.removeItem();
+      await expect(cartPage.items).not.toHaveText(["Sauce Labs Backpack"]);
+      await (expect(inventoryPage.cartBadge)).toBeHidden();
 });
