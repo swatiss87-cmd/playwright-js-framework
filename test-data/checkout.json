@@ -1,0 +1,6 @@
+{
+  "invalidcheckouts": [
+    { "name": "empty first name", "firstName": "", "lastName": "secret_sauce", "postalcode": "490009", "message": "Error: First Name is required" },
+    { "name": "empty last name", "firstName": "Swati", "lastName": "", "postalcode": "490009", "message": "Error: Last Name is required" },
+    { "name": "empty postal code", "firstName": "Swati", "lastName": "secret_sauce", "postalcode": "","message": "Error: Postal Code is required" }
+    ]}

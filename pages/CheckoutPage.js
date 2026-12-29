@@ -7,6 +7,7 @@ export class CheckoutPage{
         this.firstName=page.getByTestId("firstName");
         this.lastName=page.getByTestId("lastName");
         this.postcode=page.getByTestId("postalCode");
+        this.error=page.getByTestId('error');
         this.continueBtn=page.getByRole("button",{name:"Continue"});
         this.itemName=page.getByTestId("inventory-item-name");
         this.finishBtn=page.getByRole("button",{name:"Finish"});
@@ -14,6 +15,7 @@ export class CheckoutPage{
         this.taxamt=page.getByTestId("tax-label");
         this.totalamt=page.getByTestId("total-label");
         this.completeHeader=page.getByTestId("complete-header");
+        this.checkoutYourInfo=page.getByTestId("title")
 
     }
 
